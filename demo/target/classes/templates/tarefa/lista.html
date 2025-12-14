@@ -1,0 +1,65 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gerenciador de Tarefas</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" media="all" href="../../../css/style.css" />
+	
+	<script src="/webjars/jquery/3.5.1/jquery.slim.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+	<script src="/webjars/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    <h1>Lista de Tarefas</h1>
+
+    
+    <div th:replace="~{fragments/alert}"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Identificação da Tarefa</th>
+                <th>Nome da Tarefa</th>
+                <th>Data entrega</th>
+                <th>Responsável</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="tarefa : ${tarefas}">
+                <td th:text="${tarefa.id}">1</td>
+                <td th:text="${tarefa.nome}">Criação de conteúdo</td>
+                <td th:text="${tarefa.dataEntrega}">07/12/2025</td>
+                <td th:text="${tarefa.responsavel}">Pedro Henrique Santos Pereira De Sousa</td>
+
+                <td colspan="2">
+                    <a class="btn btn-info btn-sm"
+                       th:href="@{/tarefas/editar/{id}(id=${tarefa.id})}"
+                       role="button">
+                        Editar
+                    </a>
+
+                    <button th:id="${'btn_tarefas/excluir/' + tarefa.id}" 
+                            type="button"
+                            class="btn btn-danger btn-sm" 
+                            data-toggle="modal" 
+                            data-target="#myModal">
+                        Excluir
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+  
+    <div th:replace="~{fragments/modal :: modal}"></div>
+
+    <p><a href="../">Return to home</a></p>
+
+    <div>RU: 4840274</div>
+
+    <!-- CORRIGIDO -->
+    <div th:replace="~{fragments/script}"></div>
+</body>
+</html>
